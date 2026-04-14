@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>áÚÈÉ ÇáÃÓÆáÉ</title>
+<style>
+body {font-family: Arial; background:#0f172a; color:white; text-align:center;}
+.container {max-width:600px;margin:auto;padding:20px;}
+button {padding:10px 20px;margin:10px;border:none;border-radius:10px;cursor:pointer}
+.correct {background:green}
+.wrong {background:red}
+</style>
+</head>
+<body>
+<div class="container">
+<h2>?? áÚÈÉ ÇáÃÓÆáÉ</h2>
+<div id="login">
+<input id="username" placeholder="ÇÓã ÇáãÓÊÎÏã"><br><br>
+<input id="password" type="password" placeholder="ÇáÈÇÓæÑÏ"><br><br>
+<button onclick="login()">ÊÓÌíá ÏÎæá</button>
+</div>
+
+<div id="game" style="display:none;">
+<h3 id="question"></h3>
+<div id="answers"></div>
+<h4 id="result"></h4>
+<button onclick="nextQuestion()">ÇáÓÄÇá ÇáÊÇáí</button>
+</div>
+</div>
+
+<script>
+let user = null;
+let currentQuestion = 0;
+let questions = [
+{
+q:"ãÇ ÚÇÕãÉ ãÕÑ¿",
+answers:["ÇáŞÇåÑÉ","ÇÓßäÏÑíÉ","ÇáÃŞÕÑ","ÃÓæÇä"],
+correct:0
+},
+{
+q:"2 + 2 = ¿",
+answers:["3","4","5","6"],
+correct:1
+}
+];
+
+function login(){
+let u = document.getElementById('username').value;
+let p = document.getElementById('password').value;
+if(u && p){
+user = u;
+document.getElementById('login').style.display='none';
+document.getElementById('game').style.display='block';
+loadQuestion();
+}
+}
+
+function loadQuestion(){
+let q = questions[currentQuestion];
+document.getElementById('question').innerText = q.q;
+let answersDiv = document.getElementById('answers');
+answersDiv.innerHTML = "";
+q.answers.forEach((ans,i)=>{
+let btn = document.createElement('button');
+btn.innerText = ans;
+btn.onclick = ()=>checkAnswer(i);
+answersDiv.appendChild(btn);
+});
+}
+
+function checkAnswer(i){
+let q = questions[currentQuestion];
+if(i === q.correct){
+document.getElementById('result').innerText = "? ßÓÈÊ!";
+}else{
+document.getElementById('result').innerText = "? ÎÓÑÊ!";
+}
+}
+
+function nextQuestion(){
+currentQuestion++;
+if(currentQuestion >= questions.length){
+alert("ÇäÊåÊ ÇááÚÈÉ");
+currentQuestion = 0;
+}
+loadQuestion();
+document.getElementById('result').innerText="";
+}
+</script>
+</body>
+</html>
